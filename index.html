@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Spend Justification</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edebe6;--sf:#fff;--sf2:#f6f4ef;--ink:#141414;--ink2:#484848;--ink3:#888;
+  --bd:#ddd8d0;--grn:#0d6938;--grn-bg:#d4edda;--red:#a12020;--red-bg:#fce4e4;
+  --amb:#7a5e00;--amb-bg:#fff5cc;--blu:#1a4a7a;--blu-bg:#dce8f5;
+  --hi-bg:#fffceb;--hi-bd:#e8d44d;--hi-fc:#d4b800;
+  --m:'JetBrains Mono',monospace;--s:'Instrument Sans',sans-serif;--r:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:var(--s);color:var(--ink);font-size:13px;line-height:1.5;}
+/* Inputs */
+input[type=number],input[type=text],select,textarea{
+  font-family:var(--m);font-size:12px;color:var(--ink);border:1.5px solid var(--hi-bd);
+  background:var(--hi-bg);border-radius:5px;padding:7px 10px;outline:none;width:100%;transition:all .2s;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--hi-fc);box-shadow:0 0 0 3px rgba(212,184,0,.12);}
+input:disabled,select:disabled{background:#f0eeea;border-color:var(--bd);color:var(--ink3);}
+textarea{font-size:11px;resize:vertical;min-height:48px;}
+/* Layout */
+.hdr{background:var(--ink);color:#fff;padding:20px 28px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;}
+.hdr h1{font-size:20px;font-weight:700;letter-spacing:-.02em;}
+.hdr .sub{font-family:var(--m);font-size:8.5px;text-transform:uppercase;letter-spacing:.14em;color:#666;margin-bottom:2px;}
+.tabs{display:flex;padding:0 28px;background:var(--ink);border-bottom:3px solid #333;flex-wrap:wrap;gap:0;}
+.tab{font-family:var(--m);font-size:8.5px;text-transform:uppercase;letter-spacing:.1em;padding:9px 14px;color:#555;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all .2s;user-select:none;white-space:nowrap;}
+.tab:hover{color:#aaa;}.tab.on{color:#fff;border-bottom-color:#fff;}
+.tab.sep{border-left:1px solid #444;margin-left:6px;padding-left:14px;}
+.tc{display:none;padding:16px 28px 28px;}.tc.on{display:block;}
+/* Components */
+.kpi-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.kpi{flex:1;min-width:115px;padding:11px 13px;border-radius:var(--r);border:1px solid var(--bd);background:var(--sf);}
+.kpi.dk{background:var(--ink);border:none;}.kpi.dk .kv{color:#fff;}.kpi.dk .kl{color:#666;}
+.kpi.g{background:var(--grn-bg);border-color:#b5d5c5;}.kpi.g .kv{color:var(--grn);}
+.kpi.r{background:var(--red-bg);border-color:#ecc;}.kpi.r .kv{color:var(--red);}
+.kpi.a{background:var(--amb-bg);border-color:#e8d88a;}.kpi.a .kv{color:var(--amb);}
+.kl{font-family:var(--m);font-size:8px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:2px;}
+.kv{font-family:var(--m);font-size:19px;font-weight:700;line-height:1.1;}
+.ks{font-family:var(--m);font-size:8.5px;color:var(--ink3);margin-top:2px;}
+.P{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px 18px;margin-bottom:12px;}
+.P.a{background:var(--sf2);}
+.pt{font-family:var(--m);font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);border-bottom:1px solid var(--bd);padding-bottom:7px;margin-bottom:11px;}
+.pt .badge{font-size:7.5px;background:var(--hi-bg);border:1px solid var(--hi-bd);border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:middle;color:var(--amb);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0 12px;}
+.g23{display:grid;grid-template-columns:2fr 3fr;gap:12px;}
+.g32{display:grid;grid-template-columns:3fr 2fr;gap:12px;}
+@media(max-width:960px){.g23,.g32{grid-template-columns:1fr;}}
+.f{margin-bottom:10px;}
+.f label{display:block;font-family:var(--m);font-size:8.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:2px;}
+.f .h{font-size:7.5px;color:#bbb;text-transform:none;letter-spacing:0;}
+.iw{display:flex;align-items:center;}.iw .px,.iw .sx{font-family:var(--m);font-size:10px;color:#999;padding:0 5px;white-space:nowrap;}
+.tag{display:inline-block;font-family:var(--m);font-size:7.5px;text-transform:uppercase;letter-spacing:.08em;padding:2px 6px;border-radius:3px;font-weight:600;}
+.tag.g{background:var(--grn-bg);color:var(--grn);}.tag.r{background:var(--red-bg);color:var(--red);}
+.tag.a{background:var(--amb-bg);color:var(--amb);}.tag.b{background:var(--blu-bg);color:var(--blu);}
+table.T{width:100%;border-collapse:collapse;font-family:var(--m);font-size:9.5px;}
+table.T th{text-align:right;padding:4px 5px;font-size:7.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);border-bottom:2px solid var(--bd);}
+table.T th:first-child{text-align:left;}
+table.T td{text-align:right;padding:4px 5px;border-bottom:1px solid #eee;color:var(--ink2);}
+table.T td:first-child{text-align:left;font-weight:500;}
+table.T tr.tot td{border-top:2px solid var(--ink);font-weight:700;color:var(--ink);}
+.pos{color:var(--grn)!important;}.neg{color:var(--red)!important;}
+.cg{background:var(--grn-bg);color:var(--grn);font-weight:600;border-radius:3px;}
+.cr{background:var(--red-bg);color:var(--red);font-weight:600;border-radius:3px;}
+.chl{outline:2px solid var(--blu);outline-offset:-1px;border-radius:3px;}
+canvas{width:100%!important;}
+.dec{padding:13px 16px;border-radius:var(--r);border-left:4px solid;font-family:var(--m);font-size:10.5px;line-height:1.7;margin-bottom:12px;}
+.dec.go{background:var(--grn-bg);border-color:var(--grn);color:var(--grn);}
+.dec.ca{background:var(--amb-bg);border-color:var(--amb);color:var(--amb);}
+.dec.no{background:var(--red-bg);border-color:var(--red);color:var(--red);}
+.sc-r{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #eee;}
+.sc-l{flex:1;font-family:var(--m);font-size:10px;color:var(--ink2);}
+.sc-b{width:100px;height:6px;background:#eee;border-radius:3px;overflow:hidden;}
+.sc-f{height:100%;border-radius:3px;transition:width .3s;}
+.sc-v{width:32px;font-family:var(--m);font-size:10px;font-weight:700;text-align:right;}
+/* Funnel */
+.fn-step{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.fn-bar{height:26px;border-radius:4px;display:flex;align-items:center;padding:0 10px;font-family:var(--m);font-size:9.5px;color:#fff;font-weight:600;min-width:50px;transition:width .4s;}
+.fn-lbl{font-family:var(--m);font-size:8px;color:var(--ink3);min-width:80px;text-align:right;}
+.fn-rate{font-family:var(--m);font-size:8px;color:var(--ink3);min-width:48px;}
+/* Channel rows */
+.ch-r{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 30px;gap:5px;align-items:end;margin-bottom:5px;}
+.ch-r.hd{font-family:var(--m);font-size:7.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);align-items:center;}
+.ch-r input,.ch-r select{padding:5px 7px;font-size:10px;}
+.btn{font-family:var(--m);font-size:9px;padding:7px 14px;border:none;border-radius:5px;cursor:pointer;font-weight:600;transition:all .2s;}
+.btn-p{background:var(--ink);color:#fff;}.btn-p:hover{background:#333;}
+.btn-o{background:transparent;border:1.5px solid var(--bd);color:var(--ink2);}.btn-o:hover{background:var(--sf);}
+.btn-d{color:var(--red);border:1px solid #daa;background:var(--red-bg);font-size:8px;padding:4px 7px;border-radius:4px;cursor:pointer;}
+.btn-a{font-family:var(--m);font-size:8px;padding:4px 8px;border:1px dashed var(--bd);border-radius:4px;background:transparent;cursor:pointer;color:var(--ink3);width:100%;}
+.btn-a:hover{background:var(--sf);}
+/* Waterfall */
+.wf-row{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #eee;font-family:var(--m);font-size:10px;}
+.wf-row.tot{border-top:2px solid var(--ink);font-weight:700;border-bottom:none;padding-top:6px;margin-top:2px;}
+.wf-lbl{flex:1;color:var(--ink2);}.wf-row.tot .wf-lbl{color:var(--ink);}
+.wf-val{min-width:70px;text-align:right;}
+.wf-pct{min-width:40px;text-align:right;color:var(--ink3);font-size:9px;}
+.wf-bar-wrap{width:120px;height:6px;background:#eee;border-radius:3px;overflow:hidden;}
+.wf-bar-fill{height:100%;border-radius:3px;}
+/* Compare */
+.snap-card{border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;}
+.snap-hdr{padding:10px 14px;font-family:var(--m);font-size:10px;font-weight:700;display:flex;justify-content:space-between;align-items:center;}
+.snap-body{padding:12px 14px;}
+.snap-row{display:flex;justify-content:space-between;padding:3px 0;font-family:var(--m);font-size:9.5px;border-bottom:1px solid #eee;}
+.snap-row.hd{font-weight:700;border-bottom:2px solid var(--bd);font-size:8px;text-transform:uppercase;color:var(--ink3);}
+.c-win{background:var(--grn-bg);margin:-3px -6px;padding:3px 6px;border-radius:3px;}
+/* Exec */
+.ex{max-width:860px;margin:0 auto;}
+.ex-hdr{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:14px;}
+.ex-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+.ex-kpi{text-align:center;padding:10px;border:1px solid var(--bd);border-radius:6px;}
+.ex-kpi .ev{font-family:var(--m);font-size:20px;font-weight:700;}
+.ex-kpi .el{font-family:var(--m);font-size:7.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:3px;}
+.ex-s{margin-bottom:14px;}
+.ex-s h3{font-family:var(--m);font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);border-bottom:1px solid var(--bd);padding-bottom:5px;margin-bottom:7px;}
+.legend{display:inline-flex;align-items:center;gap:5px;font-family:var(--m);font-size:8.5px;color:var(--ink3);margin-bottom:10px;}
+.legend .sw{width:12px;height:12px;border-radius:2px;border:1.5px solid var(--hi-bd);background:var(--hi-bg);}
+@media print{body{background:#fff!important;font-size:10px;}.hdr,.tabs{display:none!important;}.tc{display:none!important;}.tc#t6{display:block!important;padding:0!important;}.btn{display:none!important;}@page{margin:1.5cm;}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div><div class="sub">Marketing Spend Justification</div><h1 id="hT">Campaign Name</h1></div>
+  <div style="font-family:var(--m);font-size:8.5px;color:#555;max-width:320px;line-height:1.6;">
+    Funnel-driven revenue model · Contribution margin waterfall · Probability-weighted NPV/IRR/ROMI · Channel economics · Campaign comparison
+  </div>
+</div>
+<div class="tabs">
+  <div class="tab on" onclick="sw(0)">1. Objective</div>
+  <div class="tab" onclick="sw(1)">2. Funnel &amp; Costs</div>
+  <div class="tab" onclick="sw(2)">3. Channels</div>
+  <div class="tab" onclick="sw(3)">4. Financial Case</div>
+  <div class="tab" onclick="sw(4)">5. Stress Test</div>
+  <div class="tab sep" onclick="sw(5)">Compare</div>
+  <div class="tab" onclick="sw(6);buildEx()">Present</div>
+</div>
+
+<!-- ===== TAB 0: OBJECTIVE ===== -->
+<div class="tc on" id="t0">
+<div class="legend"><div class="sw"></div> Yellow fields = your inputs — adjust to model your scenario</div>
+<div class="g32">
+<div>
+  <div class="P"><div class="pt">Strategic Objective <span class="badge">OKR</span></div>
+    <div class="f"><label>What are we trying to achieve?</label>
+    <textarea id="inObj" style="min-height:64px;" oninput="R()">Establish [Product] as the category leader in [Market] by driving trial and repeat purchase through a multi-channel awareness and conversion campaign.</textarea></div>
+    <div class="f"><label>Campaign Name</label><input type="text" id="inName" value="Q3 Brand + Performance Push" oninput="R()"></div>
+    <div class="g3">
+      <div class="f"><label>Total Budget</label><div class="iw"><span class="px">$</span><input type="number" id="inSpend" value="50000" step="1000" oninput="R()"></div></div>
+      <div class="f"><label>Duration <span class="h">(months)</span></label><input type="number" id="inDur" value="6" step="1" min="1" max="60" oninput="R()"></div>
+      <div class="f"><label>Spend Profile</label><select id="inProf" onchange="R()"><option value="even">Even</option><option value="front">Front-loaded</option><option value="back">Back-loaded</option><option value="upfront">All upfront</option></select></div>
+    </div>
+  </div>
+
+  <div class="P a"><div class="pt">Key Results <span class="badge">Measurable outcomes</span></div>
+    <p style="font-size:10px;color:var(--ink3);margin-bottom:8px;font-family:var(--m);">What does success look like? These auto-populate from your funnel and financial inputs, but you can set manual targets here.</p>
+    <div class="g2">
+      <div class="f"><label>Revenue Target (total campaign)</label><div class="iw"><span class="px">$</span><input type="number" id="krRev" value="0" oninput="R()"></div></div>
+      <div class="f"><label>New Customers Target</label><input type="number" id="krCust" value="0" oninput="R()"></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label>Target ROMI</label><div class="iw"><input type="number" id="krROMI" value="2.0" step="0.1" oninput="R()"><span class="sx">x</span></div></div>
+      <div class="f"><label>Max Payback <span class="h">(months)</span></label><input type="number" id="krPay" value="8" step="1" oninput="R()"></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label>Target CAC</label><div class="iw"><span class="px">$</span><input type="number" id="krCAC" value="45" step="5" oninput="R()"></div></div>
+      <div class="f"><label>Target LTV:CAC</label><div class="iw"><input type="number" id="krLTV" value="3.0" step="0.1" oninput="R()"><span class="sx">x</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div>
+  <div class="P"><div class="pt">Scenarios — Best / Base / Worst</div>
+    <p style="font-size:10px;color:var(--ink3);margin-bottom:8px;font-family:var(--m);">Multipliers on base revenue and ramp. Probability weights drive the weighted KPIs.</p>
+    <div class="g3" style="text-align:center;margin-bottom:4px;"><span class="tag g">Best</span><span class="tag b">Base</span><span class="tag r">Worst</span></div>
+    <div class="g3"><div class="f"><label>Rev ×</label><input type="number" id="sBR" value="1.3" step=".05" oninput="R()"></div><div class="f"><label>Rev ×</label><input value="1.0" disabled></div><div class="f"><label>Rev ×</label><input type="number" id="sWR" value="0.6" step=".05" oninput="R()"></div></div>
+    <div class="g3"><div class="f"><label>Ramp ×</label><input type="number" id="sBRa" value="0.7" step=".1" oninput="R()"></div><div class="f"><label>Ramp ×</label><input value="1.0" disabled></div><div class="f"><label>Ramp ×</label><input type="number" id="sWRa" value="2.0" step=".1" oninput="R()"></div></div>
+    <div class="g3"><div class="f"><label>Margin Δ <span class="h">(pts)</span></label><input type="number" id="sBM" value="3" step="1" oninput="R()"></div><div class="f"><label>Margin Δ</label><input value="0" disabled></div><div class="f"><label>Margin Δ</label><input type="number" id="sWM" value="-5" step="1" oninput="R()"></div></div>
+    <div class="g3"><div class="f"><label>Probability</label><div class="iw"><input type="number" id="sPB" value="25" step="5" oninput="R()"><span class="sx">%</span></div></div><div class="f"><label>Probability</label><div class="iw"><input type="number" id="sPBa" value="50" step="5" oninput="R()"><span class="sx">%</span></div></div><div class="f"><label>Probability</label><div class="iw"><input type="number" id="sPW" value="25" step="5" oninput="R()"><span class="sx">%</span></div></div></div>
+    <div id="probW" style="font-family:var(--m);font-size:8px;color:var(--red);display:none;">⚠ Must sum to 100%</div>
+    <div class="f" style="margin-top:6px;"><label>Best Assumes</label><textarea id="narB">Creative outperforms. Seasonal tailwind. Lower CPMs.</textarea></div>
+    <div class="f"><label>Worst Assumes</label><textarea id="narW">Creative fatigue M3. Competitor promo. CPMs +30%.</textarea></div>
+  </div>
+
+  <div class="P"><div class="pt">Financial Parameters</div>
+    <div class="g3">
+      <div class="f"><label>WACC / Discount</label><div class="iw"><input type="number" id="inWACC" value="10" step=".5" oninput="R()"><span class="sx">%</span></div></div>
+      <div class="f"><label>Hurdle Rate</label><div class="iw"><input type="number" id="inHurdle" value="15" step="1" oninput="R()"><span class="sx">%</span></div></div>
+      <div class="f"><label>Opp. Cost <span class="h">(alt return)</span></label><div class="iw"><input type="number" id="inOpp" value="8" step="1" oninput="R()"><span class="sx">%</span></div></div>
+    </div>
+  </div>
+
+  <div class="P"><div class="pt">Benchmarks <span class="badge">Reference</span></div>
+    <div class="g3">
+      <div class="f"><label>Category ROMI</label><div class="iw"><input type="number" id="bmROMI" value="2.5" step=".1" oninput="R()"><span class="sx">x</span></div></div>
+      <div class="f"><label>Category CAC</label><div class="iw"><span class="px">$</span><input type="number" id="bmCAC" value="45" step="5" oninput="R()"></div></div>
+      <div class="f"><label>Category LTV:CAC</label><div class="iw"><input type="number" id="bmLTV" value="3.0" step=".1" oninput="R()"><span class="sx">x</span></div></div>
+    </div>
+    <div class="f"><label>Source</label><input type="text" id="bmSrc" value="Internal FY25 data + industry benchmarks"></div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ===== TAB 1: FUNNEL & COSTS ===== -->
+<div class="tc" id="t1">
+<div class="g32">
+<div>
+  <div class="P"><div class="pt">Acquisition Funnel <span class="badge">Drives Revenue</span></div>
+    <div class="g2">
+      <div class="f"><label>Monthly Impressions</label><input type="number" id="fImp" value="500000" step="10000" oninput="R()"></div>
+      <div class="f"><label>CPM <span class="h">(cost/1000)</span></label><div class="iw"><span class="px">$</span><input type="number" id="fCPM" value="12" step=".5" oninput="R()"></div></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label>CTR <span class="h">(click-through)</span></label><div class="iw"><input type="number" id="fCTR" value="1.8" step=".1" oninput="R()"><span class="sx">%</span></div></div>
+      <div class="f"><label>Landing Page CVR <span class="h">(visitor→cart)</span></label><div class="iw"><input type="number" id="fCVR1" value="4.5" step=".1" oninput="R()"><span class="sx">%</span></div></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label>Cart Abandonment Rate</label><div class="iw"><input type="number" id="fAband" value="70" step="1" min="0" max="99" oninput="R()"><span class="sx">%</span></div></div>
+      <div class="f"><label>AOV</label><div class="iw"><span class="px">$</span><input type="number" id="fAOV" value="85" step="5" oninput="R()"></div></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label>Orders / Customer <span class="h">(in campaign)</span></label><input type="number" id="fFreq" value="1.3" step=".1" min="1" oninput="R()"></div>
+      <div class="f"><label>Ramp-Up <span class="h">(months to peak)</span></label><input type="number" id="inRamp" value="3" step="1" min="0" oninput="R()"></div>
+    </div>
+    <div style="padding:8px 10px;background:var(--sf2);border-radius:6px;font-family:var(--m);font-size:10px;margin-top:4px;">
+      <strong>Funnel output:</strong> <span id="fRevOut" style="color:var(--grn);font-weight:700;">—</span>/mo peak revenue
+    </div>
+  </div>
+
+  <div class="P"><div class="pt">Funnel Visualisation</div><div id="fnVis"></div></div>
+
+  <div class="P a"><div class="pt">Attribution</div>
+    <div class="g2">
+      <div class="f"><label>Incrementality <span class="h">(% truly incremental)</span></label><div class="iw"><input type="number" id="inIncr" value="70" step="5" min="0" max="100" oninput="R()"><span class="sx">%</span></div></div>
+      <div class="f"><label>Attribution Window <span class="h">(months post)</span></label><input type="number" id="inAttrib" value="6" step="1" min="0" oninput="R()"></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label>Post-Campaign Decay</label><div class="iw"><input type="number" id="inDecay" value="25" step="5" oninput="R()"><span class="sx">%</span></div></div>
+      <div class="f"><label>Decay Curve</label><select id="inCurve" onchange="R()"><option value="exp">Exponential</option><option value="lin">Linear</option><option value="log">Logarithmic</option></select></div>
+    </div>
+    <div class="f"><label>Diminishing Returns <span class="h">(0=none, 1=severe)</span></label><input type="number" id="inDim" value="0.15" step=".05" min="0" max="1" oninput="R()"></div>
+  </div>
+</div>
+
+<div>
+  <div class="P"><div class="pt">Product Cost Stack <span class="badge">From Cost Sheet</span></div>
+    <div class="g3">
+      <div class="f"><label>FOB Unit Cost</label><div class="iw"><span class="px">$</span><input type="number" id="pFOB" value="12.50" step=".5" oninput="R()"></div></div>
+      <div class="f"><label>Landed Cost</label><div class="iw"><span class="px">$</span><input type="number" id="pLand" value="16.80" step=".5" oninput="R()"></div></div>
+      <div class="f"><label>Total Unit Cost</label><div class="iw"><span class="px">$</span><input type="number" id="pUnit" value="18.50" step=".5" oninput="R()"></div></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label>Wholesale / Net Sale</label><div class="iw"><span class="px">$</span><input type="number" id="pWSP" value="23.97" step=".5" oninput="R()"></div></div>
+      <div class="f"><label>Retail RRP</label><div class="iw"><span class="px">$</span><input type="number" id="pRRP" value="39.95" step=".5" oninput="R()"></div></div>
+    </div>
+  </div>
+
+  <div class="P"><div class="pt">Contribution Margin Waterfall <span class="badge">Per Order</span></div>
+    <p style="font-size:9px;color:var(--ink3);font-family:var(--m);margin-bottom:8px;">Every cost between revenue and profit. This drives all financial outputs.</p>
+    <div class="g2">
+      <div class="f"><label>Shipping / Delivery</label><div class="iw"><span class="px">$</span><input type="number" id="cShip" value="5.50" step=".5" oninput="R()"><span class="sx">/order</span></div></div>
+      <div class="f"><label>Returns Rate</label><div class="iw"><input type="number" id="cRet" value="8" step="1" min="0" max="100" oninput="R()"><span class="sx">%</span></div></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label>Return Processing</label><div class="iw"><span class="px">$</span><input type="number" id="cRetProc" value="6.00" step=".5" oninput="R()"><span class="sx">/return</span></div></div>
+      <div class="f"><label>Payment Processing</label><div class="iw"><input type="number" id="cPay" value="2.9" step=".1" min="0" oninput="R()"><span class="sx">%</span></div></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label>Fulfilment / Pick-Pack</label><div class="iw"><span class="px">$</span><input type="number" id="cFulfil" value="4.50" step=".5" oninput="R()"><span class="sx">/order</span></div></div>
+      <div class="f"><label>Marketplace Fee <span class="h">(if applicable)</span></label><div class="iw"><input type="number" id="cMkt" value="0" step=".5" min="0" oninput="R()"><span class="sx">%</span></div></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label>WC Days <span class="h">(inventory + receivables)</span></label><input type="number" id="cWCd" value="30" step="5" oninput="R()"></div>
+      <div class="f"><label>WC Finance Rate</label><div class="iw"><input type="number" id="cWCr" value="6" step=".5" oninput="R()"><span class="sx">%</span></div></div>
+    </div>
+    <div id="wfVis" style="margin-top:8px;"></div>
+  </div>
+
+  <div class="P a"><div class="pt">Customer Economics</div>
+    <div class="g2">
+      <div class="f"><label>% Orders from New Customers</label><div class="iw"><input type="number" id="inNewPct" value="60" step="5" min="0" max="100" oninput="R()"><span class="sx">%</span></div></div>
+      <div class="f"><label>% from Returning <span class="h">(auto)</span></label><input id="inExPct" disabled></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label>New 12-Mo Retention</label><div class="iw"><input type="number" id="inRetN" value="35" step="5" oninput="R()"><span class="sx">%</span></div></div>
+      <div class="f"><label>Returning Retention</label><div class="iw"><input type="number" id="inRetE" value="55" step="5" oninput="R()"><span class="sx">%</span></div></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label>Purchases / Year (retained)</label><input type="number" id="inPY" value="4.2" step=".1" min="1" oninput="R()"></div>
+      <div class="f"><label>CLV Horizon <span class="h">(years)</span></label><input type="number" id="inCLVy" value="3" step="1" min="1" max="10" oninput="R()"></div>
+    </div>
+    <div id="custEcon" style="margin-top:6px;"></div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ===== TAB 2: CHANNELS ===== -->
+<div class="tc" id="t2">
+  <div class="P"><div class="pt">Channel Allocation <span class="badge">Media Plan</span></div>
+    <p style="font-size:9.5px;color:var(--ink3);font-family:var(--m);margin-bottom:8px;">Allocate your total budget across channels. Expected ROMI and payback are your estimates — they feed the channel efficiency analysis.</p>
+    <div class="ch-r hd"><div>Channel</div><div>% Budget</div><div>Est. ROMI</div><div>Payback</div><div></div></div>
+    <div id="chL"></div>
+    <button class="btn-a" onclick="addCh()">+ Add Channel</button>
+  </div>
+  <div class="g2" style="gap:12px;">
+    <div class="P a"><div class="pt">Channel Economics</div><table class="T" id="chT"></table></div>
+    <div class="P"><div class="pt">Blended Customer Economics</div><div id="blendEcon"></div></div>
+  </div>
+</div>
+
+<!-- ===== TAB 3: FINANCIAL CASE ===== -->
+<div class="tc" id="t3">
+  <div id="kpiR" class="kpi-row"></div>
+  <div id="decB" class="dec go"></div>
+  <div class="P" style="margin-bottom:12px;"><div class="pt">Decision Scorecard</div>
+    <div id="scCard"></div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:8px;padding-top:6px;border-top:2px solid var(--ink);">
+      <span style="font-family:var(--m);font-size:10px;font-weight:700;">OVERALL</span>
+      <div style="flex:1;height:9px;background:#eee;border-radius:4px;overflow:hidden;"><div id="oBar" style="height:100%;border-radius:4px;transition:width .3s;"></div></div>
+      <span id="oSc" style="font-family:var(--m);font-size:15px;font-weight:700;min-width:48px;text-align:right;"></span>
+    </div>
+  </div>
+  <div class="g23">
+    <div>
+      <div class="P"><div class="pt">Cash Flow &amp; Payback</div><canvas id="cfC" height="200"></canvas></div>
+      <div class="P a"><div class="pt">Breakeven</div><div id="beB"></div></div>
+    </div>
+    <div>
+      <div class="P"><div class="pt">Monthly Cash Flow — Base</div>
+        <div style="max-height:280px;overflow-y:auto;">
+          <table class="T"><thead><tr><th style="text-align:left">Mo</th><th>Spend</th><th>Orders</th><th>Rev</th><th>Contrib</th><th>Net CF</th><th>Cumul</th></tr></thead><tbody id="cfB"></tbody></table>
+        </div>
+      </div>
+      <div class="P a"><div class="pt">Scenario Comparison</div><table class="T" id="scnT"></table></div>
+      <div class="P"><div class="pt">vs Benchmarks</div><div id="bmC"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 4: STRESS TEST ===== -->
+<div class="tc" id="t4">
+  <div class="g2" style="gap:12px;">
+    <div class="P"><div class="pt">ROMI: Spend vs Revenue</div><div style="overflow-x:auto;"><table class="T" id="s1"></table></div></div>
+    <div class="P"><div class="pt">NPV: Margin vs Ramp Delay</div><div style="overflow-x:auto;"><table class="T" id="s2"></table></div></div>
+  </div>
+  <div class="P"><div class="pt">Scenario Envelope</div><canvas id="rC" height="160"></canvas></div>
+  <div class="P"><div class="pt">Diminishing Returns</div><canvas id="dC" height="170"></canvas></div>
+  <div class="P a"><div class="pt">Risk Factors</div><div id="riskF" style="font-family:var(--m);font-size:10.5px;line-height:1.8;color:var(--ink2);"></div></div>
+</div>
+
+<!-- ===== TAB 5: COMPARE ===== -->
+<div class="tc" id="t5">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+    <div><h2 style="font-size:15px;font-weight:700;">Campaign Comparison</h2><p style="font-family:var(--m);font-size:9px;color:var(--ink3);margin-top:2px;">Save different configurations, then compare side by side.</p></div>
+    <div style="display:flex;gap:6px;"><button class="btn btn-p" onclick="saveSnap()">Save Current</button><button class="btn btn-o" onclick="clearSnaps()">Clear All</button></div>
+  </div>
+  <div id="snEmpty" style="text-align:center;padding:50px 20px;font-family:var(--m);font-size:11px;color:var(--ink3);">No snapshots yet. Configure a campaign, then save it here. Add 2–3 to compare.</div>
+  <div id="snGrid" style="display:none;"></div>
+  <div id="compT" style="display:none;" class="P"><div class="pt">Head-to-Head</div><div id="compB"></div></div>
+  <div id="compRec" style="display:none;"></div>
+</div>
+
+<!-- ===== TAB 6: PRESENT ===== -->
+<div class="tc" id="t6">
+  <div style="display:flex;justify-content:flex-end;margin-bottom:10px;"><button class="btn btn-p" onclick="window.print()">Print / Export PDF</button></div>
+  <div id="exC" class="ex"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const F=n=>new Intl.NumberFormat('en-AU',{maximumFractionDigits:0}).format(n);
+const F2=n=>new Intl.NumberFormat('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+const FP=n=>(n*100).toFixed(1)+'%';
+
+let chs=[
+  {name:'Paid Social',pct:35,romi:2.2,pay:4},
+  {name:'Paid Search',pct:25,romi:3.5,pay:3},
+  {name:'Email / CRM',pct:15,romi:5.0,pay:2},
+  {name:'Content / SEO',pct:15,romi:1.8,pay:9},
+  {name:'Affiliates / Partnerships',pct:10,romi:2.0,pay:5},
+];
+let snaps=[];
+
+function sw(i){document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',j===i));document.querySelectorAll('.tc').forEach((t,j)=>t.classList.toggle('on',j===i));setTimeout(R,50);}
+function addCh(){chs.push({name:'New Channel',pct:0,romi:1,pay:6});rCh();R();}
+function remCh(i){chs.splice(i,1);rCh();R();}
+function rCh(){let h='';chs.forEach((c,i)=>{h+=`<div class="ch-r"><input type="text" value="${c.name}" onchange="chs[${i}].name=this.value;R()"><div class="iw"><input type="number" value="${c.pct}" step="5" min="0" max="100" onchange="chs[${i}].pct=+this.value;R()"><span class="sx">%</span></div><div class="iw"><input type="number" value="${c.romi}" step=".1" onchange="chs[${i}].romi=+this.value;R()"><span class="sx">x</span></div><div class="iw"><input type="number" value="${c.pay}" step="1" onchange="chs[${i}].pay=+this.value;R()"><span class="sx">mo</span></div><button class="btn-d" onclick="remCh(${i})">×</button></div>`;});$('chL').innerHTML=h;}
+
+// ========== CORE ENGINE ==========
+function getSpend(tot,dur,prof){const s=Array(dur).fill(0);if(prof==='even')s.fill(tot/dur);else if(prof==='front'){const h=Math.ceil(dur/2);for(let i=0;i<h;i++)s[i]=tot*.6/h;for(let i=h;i<dur;i++)s[i]=tot*.4/(dur-h);}else if(prof==='back'){const h=Math.ceil(dur/2);for(let i=0;i<h;i++)s[i]=tot*.4/h;for(let i=h;i<dur;i++)s[i]=tot*.6/(dur-h);}else s[0]=tot;return s;}
+
+function funnel(){
+  const imp=+$('fImp').value||0,ctr=(+$('fCTR').value||0)/100,cvr1=(+$('fCVR1').value||0)/100;
+  const aband=(+$('fAband').value||70)/100,aov=+$('fAOV').value||0,freq=+$('fFreq').value||1;
+  const clicks=imp*ctr,carts=clicks*cvr1,completions=carts*(1-aband);
+  const customers=completions,orders=customers*freq,revenue=orders*aov;
+  return{imp,clicks,carts,completions,customers,orders,revenue,aov,ctr,cvr1,aband,freq};
+}
+
+function contribPerOrder(aov){
+  const unit=+$('pUnit').value||0,wsp=+$('pWSP').value||0;
+  const ship=+$('cShip').value||0,retRate=(+$('cRet').value||0)/100,retProc=+$('cRetProc').value||0;
+  const payPct=(+$('cPay').value||0)/100,fulfil=+$('cFulfil').value||0,mktPct=(+$('cMkt').value||0)/100;
+  const cogs=unit; // per unit sold
+  const grossMargin=aov-cogs;
+  const shipping=ship;
+  const returnsCost=retRate*(aov+retProc); // avg return cost spread across all orders
+  const payment=aov*payPct;
+  const marketplace=aov*mktPct;
+  const contrib=grossMargin-shipping-returnsCost-payment-marketplace-fulfil;
+  return{aov,cogs,grossMargin,shipping,returnsCost,payment,marketplace,fulfil,contrib,
+    marginRate:aov>0?contrib/aov:0,grossMarginRate:wsp>0?(wsp-unit)/wsp:0};
+}
+
+function calcCLV(contribOrder){
+  const aov=+$('fAOV').value||85,py=+$('inPY').value||4,yrs=+$('inCLVy').value||3;
+  const rN=(+$('inRetN').value||35)/100,rE=(+$('inRetE').value||55)/100;
+  const wacc=(+$('inWACC').value||10)/100;
+  const annualContrib=py*contribOrder.contrib;
+  function ltv(ret){let v=0;for(let y=0;y<yrs;y++)v+=annualContrib*Math.pow(ret,y)/Math.pow(1+wacc,y);return v;}
+  const clvN=ltv(rN),clvE=ltv(rE);
+  const newPct=(+$('inNewPct').value||60)/100;
+  const blend=clvN*newPct+clvE*(1-newPct);
+  const mult=contribOrder.contrib>0?blend/contribOrder.contrib:1;
+  return{clvN,clvE,blend,mult,newPct};
+}
+
+function run(spend,dur,prof,peakRev,ramp,attrib,decay,curve,incr,contribRate,dim,wcDays,wcRate,tv,wacc,aov){
+  const ss=getSpend(spend,dur,prof);const tot=dur+attrib;
+  const ms=[];const cfs=[];let cum=0,pb=null,tGP=0,tRev=0,tInc=0,tOrd=0;
+  for(let m=0;m<tot;m++){
+    const s=m<dur?ss[m]:0;
+    let raw;
+    if(m<dur){raw=peakRev*(ramp>0?Math.min(1,(m+1)/ramp):1);}
+    else{const mp=m-dur+1;if(curve==='exp')raw=peakRev*Math.pow(1-decay/100,mp);else if(curve==='lin')raw=peakRev*Math.max(0,1-mp*decay/100);else raw=peakRev*Math.max(0,1-Math.log(1+mp)/Math.log(1+(attrib||1)));}
+    const sr=spend>0?s/(spend/dur):1;raw*=Math.max(.3,1-dim*Math.max(0,sr-.5));
+    const iRev=raw*(incr/100);const ord=aov>0?iRev/aov:0;
+    const contrib=iRev*contribRate;
+    const wcCost=iRev*(wcDays/365)*(wcRate/100)/12;
+    const net=contrib-wcCost-s;
+    cum+=net;tGP+=contrib-wcCost;tRev+=raw;tInc+=iRev;tOrd+=ord;
+    if(pb===null&&cum>=0&&m>0)pb=m+1;
+    cfs.push(net);ms.push({mo:m+1,spend:s,ord,rev:raw,iRev,contrib:contrib-wcCost,net,cum});
+  }
+  if(tv>0){const tvp=tv/(wacc||.1);cfs[cfs.length-1]+=tvp;ms[ms.length-1].net+=tvp;ms[ms.length-1].cum+=tvp;cum+=tvp;tGP+=tvp;}
+  const npv=NPV(cfs,wacc);let irr=null;try{irr=IRR(cfs);}catch(e){}
+  if(irr!==null&&(isNaN(irr)||!isFinite(irr)||irr>20||irr<-1))irr=null;
+  const romi=spend>0?(tGP-spend)/spend:0;
+  const opp=spend*(+$('inOpp').value/100)*(tot/12);
+  const aNPV=npv-opp;const cac=tOrd>0?spend/tOrd:0;
+  const roas=spend>0?tRev/spend:0;const proas=spend>0?tGP/spend:0;
+  const rpv=tRev>0&&tOrd>0?tRev/(tRev/aov/(+$('fCVR1').value/100||1)/(1-(+$('fAband').value||70)/100)):0;
+  return{ms,cfs,npv,aNPV,irr,romi,pb,tGP,tRev,tInc,tOrd,cum,spend,opp,cac,roas,proas};
+}
+
+function IRR(cf,g=.008,mx=300,tol=1e-8){let r=g;for(let i=0;i<mx;i++){let n=0,d=0;for(let t=0;t<cf.length;t++){const p=Math.pow(1+r,t);n+=cf[t]/p;if(t>0)d-=t*cf[t]/Math.pow(1+r,t+1);}if(Math.abs(d)<1e-15)break;const nx=r-n/d;if(Math.abs(nx-r)<tol)return nx*12;r=nx;if(r<-.99)r=-.3;if(r>10)r=.3;}return r*12;}
+function NPV(cf,ar){const mr=ar/12;let n=0;for(let t=0;t<cf.length;t++)n+=cf[t]/Math.pow(1+mr,t);return n;}
+
+// ========== GLOBAL STATE ==========
+let G={};
+
+function R(){
+  const name=$('inName').value;$('hT').textContent=name||'Campaign Name';
+  const spend=+$('inSpend').value||0,dur=Math.max(1,+$('inDur').value||6),prof=$('inProf').value;
+  const ramp=+$('inRamp').value||0,attrib=+$('inAttrib').value||0,decay=+$('inDecay').value||25;
+  const curve=$('inCurve').value,incr=+$('inIncr').value||70,dim=+$('inDim').value||0;
+  const wacc=(+$('inWACC').value||10)/100,hurdle=+$('inHurdle').value||15;
+  const wcDays=+$('cWCd').value||0,wcRate=+$('cWCr').value||0;
+
+  const fn=funnel();$('fRevOut').textContent='$'+F(fn.revenue);
+  const co=contribPerOrder(fn.aov);
+  const clv=calcCLV(co);
+  $('inExPct').value=(100-(+$('inNewPct').value||60))+'%';
+
+  // Waterfall vis
+  const wfItems=[
+    {l:'Revenue (AOV)',v:co.aov,c:'var(--grn)'},
+    {l:'Less: COGS',v:-co.cogs,c:'var(--red)'},
+    {l:'Less: Shipping',v:-co.shipping,c:'var(--red)'},
+    {l:'Less: Returns',v:-co.returnsCost,c:'var(--red)'},
+    {l:'Less: Payment Processing',v:-co.payment,c:'var(--red)'},
+    {l:'Less: Marketplace Fee',v:-co.marketplace,c:'var(--red)'},
+    {l:'Less: Fulfilment',v:-co.fulfil,c:'var(--red)'},
+  ];
+  let wfH='';const maxWf=co.aov||1;
+  wfItems.forEach(w=>{
+    if(Math.abs(w.v)<0.01)return;
+    const pct=Math.abs(w.v)/maxWf*100;
+    wfH+=`<div class="wf-row"><div class="wf-lbl">${w.l}</div><div class="wf-bar-wrap"><div class="wf-bar-fill" style="width:${pct}%;background:${w.c};"></div></div><div class="wf-val" style="color:${w.v<0?'var(--red)':'var(--grn)'};">${w.v<0?'-':''}$${F2(Math.abs(w.v))}</div><div class="wf-pct">${(Math.abs(w.v)/maxWf*100).toFixed(0)}%</div></div>`;
+  });
+  wfH+=`<div class="wf-row tot"><div class="wf-lbl">Contribution / Order</div><div class="wf-bar-wrap"><div class="wf-bar-fill" style="width:${co.contrib/maxWf*100}%;background:var(--grn);"></div></div><div class="wf-val pos">$${F2(co.contrib)}</div><div class="wf-pct">${(co.contrib/maxWf*100).toFixed(0)}%</div></div>`;
+  $('wfVis').innerHTML=wfH;
+
+  // Funnel vis
+  const steps=[
+    {l:'Impressions',v:fn.imp,r:'',c:'#3b82f6'},
+    {l:'Clicks',v:fn.clicks,r:FP(fn.ctr),c:'#6366f1'},
+    {l:'Add to Cart',v:fn.carts,r:FP(fn.cvr1),c:'#8b5cf6'},
+    {l:'Completed Orders',v:fn.completions,r:(100-fn.aband*100).toFixed(0)+'% complete',c:'#a855f7'},
+    {l:'Customers',v:fn.customers,r:'',c:'#d946ef'},
+    {l:'Total Orders',v:fn.orders,r:fn.freq.toFixed(1)+'x freq',c:'#ec4899'},
+    {l:'Revenue',v:fn.revenue,r:'$'+F2(fn.aov)+' AOV',c:'var(--grn)'},
+  ];
+  const fnMax=Math.max(...steps.map(s=>Math.abs(s.v)))||1;
+  $('fnVis').innerHTML=steps.map(s=>`<div class="fn-step"><div class="fn-lbl">${s.l}</div><div class="fn-bar" style="width:${Math.max(6,s.v/fnMax*100)}%;background:${s.c};">${s.l==='Revenue'?'$'+F(s.v):F(s.v)}</div><div class="fn-rate">${s.r}</div></div>`).join('');
+
+  // Customer economics
+  const rpv=fn.clicks>0?fn.revenue/fn.clicks:0;
+  $('custEcon').innerHTML=`<div style="padding:8px 10px;background:var(--sf2);border-radius:6px;font-family:var(--m);font-size:10px;">
+    CLV: New <strong class="pos">$${F(clv.clvN)}</strong> · Returning <strong style="color:var(--blu);">$${F(clv.clvE)}</strong> · Blended <strong>$${F(clv.blend)}</strong> (${clv.mult.toFixed(2)}x first-order value)
+    <br>Revenue / Visitor: <strong>$${F2(rpv)}</strong>
+  </div>`;
+
+  // Run models
+  const pB=(+$('sPB').value||25)/100,pBa=(+$('sPBa').value||50)/100,pW=(+$('sPW').value||25)/100;
+  $('probW').style.display=Math.abs(pB+pBa+pW-1)>.01?'block':'none';
+
+  const base=run(spend,dur,prof,fn.revenue,ramp,attrib,decay,curve,incr,co.marginRate,dim,wcDays,wcRate,0,wacc,fn.aov);
+  const best=run(spend,dur,prof,fn.revenue*(+$('sBR').value||1.3),Math.max(1,Math.round(ramp*(+$('sBRa').value||.7))),attrib,decay,curve,incr,co.marginRate+(+$('sBM').value||0)/100,dim,wcDays,wcRate,0,wacc,fn.aov);
+  const worst=run(spend,dur,prof,fn.revenue*(+$('sWR').value||.6),Math.max(1,Math.round(ramp*(+$('sWRa').value||2))),attrib,decay,curve,incr,Math.max(0,co.marginRate+(+$('sWM').value||0)/100),dim,wcDays,wcRate,0,wacc,fn.aov);
+
+  const wNPV=base.aNPV*pBa+best.aNPV*pB+worst.aNPV*pW;
+  const wIRR=(base.irr||0)*pBa+(best.irr||0)*pB+(worst.irr||0)*pW;
+  const wROMI=base.romi*pBa+best.romi*pB+worst.romi*pW;
+  const wPay=(base.pb||99)*pBa+(best.pb||99)*pB+(worst.pb||99)*pW;
+  const wCAC=base.cac*pBa+best.cac*pB+worst.cac*pW;
+  const ltvCac=wCAC>0?clv.blend/wCAC:0;
+  const pROAS=spend>0?(base.tGP)/spend:0;
+
+  // Breakeven
+  let beRev=0;for(let tr=0;tr<=fn.revenue*3;tr+=100){const t=run(spend,dur,prof,tr,ramp,attrib,decay,curve,incr,co.marginRate,dim,wcDays,wcRate,0,wacc,fn.aov);if(t.aNPV>=0){beRev=tr;break;}}
+
+  // Score
+  const sN=Math.min(100,Math.max(0,wNPV>0?50+Math.min(50,wNPV/Math.max(1,spend)*50):Math.max(0,50+wNPV/Math.max(1,spend)*50)));
+  const sI=Math.min(100,Math.max(0,wIRR>0?(wIRR/(hurdle/100||.15))*60:0));
+  const sR=Math.min(100,Math.max(0,wROMI>0?Math.min(100,wROMI*35):0));
+  const sP=wPay<99?Math.min(100,Math.max(0,(1-wPay/(dur*2))*100)):0;
+  const sL=Math.min(100,Math.max(0,ltvCac>0?Math.min(100,ltvCac/5*100):0));
+  const ov=(sN*25+sI*20+sR*15+sP*15+sL*25)/100;
+
+  G={name,spend,dur,fn,co,clv,base,best,worst,wNPV,wIRR,wROMI,wPay,wCAC,ltvCac,beRev,ov,hurdle,pB,pBa,pW,rpv,pROAS};
+
+  // ===== CHANNELS TAB =====
+  if(chs.length){
+    let ct='<thead><tr><th style="text-align:left">Channel</th><th>Spend</th><th>ROMI</th><th>Payback</th><th>Efficiency</th></tr></thead><tbody>';
+    chs.forEach(c=>{ct+=`<tr><td>${c.name}</td><td>$${F(spend*c.pct/100)}</td><td>${c.romi}x</td><td>${c.pay}mo</td><td>${(c.romi/Math.max(1,c.pay)*10).toFixed(1)}</td></tr>`;});
+    $('chT').innerHTML=ct+'</tbody>';
+  }
+  // Blended economics
+  const newPct=(+$('inNewPct').value||60)/100;
+  const retPct=1-newPct;
+  const newCAC=fn.customers>0?spend/dur/fn.customers:0;// new only
+  const retCAC=0; // returning customers = essentially free
+  const blendCAC=newCAC*newPct+retCAC*retPct;
+  $('blendEcon').innerHTML=`<table class="T">
+    <thead><tr><th style="text-align:left"></th><th>New (${(newPct*100).toFixed(0)}%)</th><th>Returning (${(retPct*100).toFixed(0)}%)</th><th>Blended</th></tr></thead><tbody>
+    <tr><td>CAC</td><td>$${F2(newCAC)}</td><td>$0</td><td>$${F2(blendCAC)}</td></tr>
+    <tr><td>CLV</td><td>$${F(clv.clvN)}</td><td>$${F(clv.clvE)}</td><td>$${F(clv.blend)}</td></tr>
+    <tr class="tot"><td>LTV:CAC</td><td class="${newCAC>0&&clv.clvN/newCAC>=3?'pos':''}">${newCAC>0?(clv.clvN/newCAC).toFixed(1):'∞'}x</td><td class="pos">∞</td><td class="${ltvCac>=3?'pos':ltvCac>=1?'':'neg'}">${ltvCac.toFixed(1)}x</td></tr>
+    </tbody></table>`;
+
+  // ===== FINANCIAL TAB =====
+  const iOk=wIRR>=hurdle/100,nOk=wNPV>0,rOk=wROMI>0,pOk=wPay<=dur,lOk=ltvCac>=3;
+  $('kpiR').innerHTML=`
+    <div class="kpi dk"><div class="kl">Investment</div><div class="kv">$${F(spend)}</div><div class="ks">${dur}mo</div></div>
+    <div class="kpi ${nOk?'g':'r'}"><div class="kl">Wtd NPV</div><div class="kv">$${F(wNPV)}</div></div>
+    <div class="kpi ${iOk?'g':'r'}"><div class="kl">Wtd IRR</div><div class="kv">${FP(wIRR)}</div><div class="ks">Hurdle ${hurdle}%</div></div>
+    <div class="kpi ${rOk?'g':'r'}"><div class="kl">Wtd ROMI</div><div class="kv">${wROMI.toFixed(2)}x</div></div>
+    <div class="kpi ${pOk?'g':wPay<99?'a':'r'}"><div class="kl">Payback</div><div class="kv">${wPay<99?Math.round(wPay)+'mo':'—'}</div></div>
+    <div class="kpi ${lOk?'g':ltvCac>=1?'a':'r'}"><div class="kl">LTV:CAC</div><div class="kv">${ltvCac.toFixed(1)}x</div></div>
+    <div class="kpi"><div class="kl">pROAS</div><div class="kv">${pROAS.toFixed(2)}x</div><div class="ks">Profit-adj.</div></div>
+    <div class="kpi"><div class="kl">Rev/Visitor</div><div class="kv">$${F2(rpv)}</div></div>`;
+
+  // Scorecard
+  const scI=[{l:'NPV (net opp. cost)',s:sN},{l:'IRR vs Hurdle',s:sI},{l:'ROMI',s:sR},{l:'Payback',s:sP},{l:'LTV:CAC',s:sL}];
+  $('scCard').innerHTML=scI.map(it=>{const c=it.s>=60?'var(--grn)':it.s>=35?'var(--amb)':'var(--red)';return`<div class="sc-r"><div class="sc-l">${it.l}</div><div class="sc-b"><div class="sc-f" style="width:${it.s}%;background:${c};"></div></div><div class="sc-v" style="color:${c};">${it.s.toFixed(0)}</div></div>`;}).join('');
+  const oC=ov>=60?'var(--grn)':ov>=35?'var(--amb)':'var(--red)';
+  $('oBar').style.width=ov+'%';$('oBar').style.background=oC;$('oSc').textContent=ov.toFixed(0)+'/100';$('oSc').style.color=oC;
+
+  // Decision
+  let dc,dt;
+  if(ov>=65){dc='go';dt=`<strong>PROCEED</strong> — ${ov.toFixed(0)}/100. NPV $${F(wNPV)}. IRR ${FP(wIRR)} (hurdle ${hurdle}%). ROMI ${wROMI.toFixed(2)}x. pROAS ${pROAS.toFixed(2)}x. LTV:CAC ${ltvCac.toFixed(1)}x. Funnel: ${F(fn.customers)} customers/mo at $${F2(base.cac)} CAC. Contribution $${F2(co.contrib)}/order.`;}
+  else if(ov>=40){dc='ca';dt=`<strong>PROCEED WITH CONDITIONS</strong> — ${ov.toFixed(0)}/100. Base NPV $${F(base.aNPV)}, worst $${F(worst.aNPV)}. Breakeven $${F(beRev)}/mo. Gate at M${Math.ceil(dur/3)}.`;}
+  else{dc='no';dt=`<strong>DO NOT PROCEED</strong> — ${ov.toFixed(0)}/100. NPV $${F(wNPV)}, ROMI ${wROMI.toFixed(2)}x. Breakeven needs $${F(beRev)}/mo (${fn.revenue>0?((beRev/fn.revenue)*100).toFixed(0):'∞'}% of estimate). Reallocate.`;}
+  $('decB').className='dec '+dc;$('decB').innerHTML=dt;
+
+  // CF Table
+  let tb='';base.ms.forEach(m=>{tb+=`<tr><td>${m.mo}</td><td class="${m.spend>0?'neg':''}">$${F(m.spend)}</td><td>${F(m.ord)}</td><td>$${F(m.iRev)}</td><td>$${F(m.contrib)}</td><td class="${m.net>=0?'pos':'neg'}">$${F(m.net)}</td><td class="${m.cum>=0?'pos':'neg'}">$${F(m.cum)}</td></tr>`;});$('cfB').innerHTML=tb;
+
+  // Scenario table
+  $('scnT').innerHTML=`<thead><tr><th style="text-align:left"></th><th><span class="tag g">Best</span></th><th><span class="tag b">Base</span></th><th><span class="tag r">Worst</span></th><th>Wtd</th></tr></thead><tbody>
+    ${[['NPV','$'+F(best.aNPV),'$'+F(base.aNPV),'$'+F(worst.aNPV),'$'+F(wNPV)],
+       ['IRR',best.irr?FP(best.irr):'—',base.irr?FP(base.irr):'—',worst.irr?FP(worst.irr):'—',FP(wIRR)],
+       ['ROMI',best.romi.toFixed(2)+'x',base.romi.toFixed(2)+'x',worst.romi.toFixed(2)+'x',wROMI.toFixed(2)+'x'],
+       ['pROAS',best.proas.toFixed(2)+'x',base.proas.toFixed(2)+'x',worst.proas.toFixed(2)+'x',pROAS.toFixed(2)+'x'],
+       ['Payback',best.pb?best.pb+'mo':'—',base.pb?base.pb+'mo':'—',worst.pb?worst.pb+'mo':'—',wPay<99?Math.round(wPay)+'mo':'—'],
+       ['CAC','$'+F(best.cac),'$'+F(base.cac),'$'+F(worst.cac),'$'+F(wCAC)]
+    ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td style="font-weight:700">${r[4]}</td></tr>`).join('')}</tbody>`;
+
+  // Breakeven
+  $('beB').innerHTML=`<div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:130px;"><div class="kl">Breakeven Rev</div><div style="font-family:var(--m);font-size:17px;font-weight:700;color:${beRev<=fn.revenue?'var(--grn)':'var(--red)'};">$${F(beRev)}<span style="font-size:10px;color:var(--ink3);">/mo</span></div>
+    <div style="margin-top:5px;height:7px;background:#eee;border-radius:3px;overflow:hidden;"><div style="height:100%;width:${Math.min(100,fn.revenue/Math.max(1,beRev)*100)}%;background:${beRev<=fn.revenue?'var(--grn)':'var(--red)'};border-radius:3px;"></div></div>
+    <div style="font-family:var(--m);font-size:8.5px;color:var(--ink3);margin-top:2px;">Funnel: $${F(fn.revenue)}/mo ${beRev<=fn.revenue?'✓ above':'✗ below'}</div></div>
+    <div style="flex:1;min-width:100px;"><div class="kl">Safety Margin</div><div style="font-family:var(--m);font-size:17px;font-weight:700;">${beRev>0?((fn.revenue-beRev)/beRev*100).toFixed(0):'∞'}%</div></div>
+    <div style="flex:1;min-width:100px;"><div class="kl">Opp. Cost</div><div style="font-family:var(--m);font-size:17px;font-weight:700;">$${F(base.opp)}</div></div></div>`;
+
+  // Benchmarks
+  const bmR=+$('bmROMI').value||0,bmC=+$('bmCAC').value||0,bmL=+$('bmLTV').value||0;
+  $('bmC').innerHTML=`<table class="T"><thead><tr><th style="text-align:left"></th><th>Campaign</th><th>Benchmark</th><th>vs</th></tr></thead><tbody>
+    <tr><td>ROMI</td><td>${wROMI.toFixed(2)}x</td><td>${bmR}x</td><td class="${wROMI>=bmR?'pos':'neg'}">${wROMI>=bmR?'▲':'▼'} ${((wROMI-bmR)/Math.max(.01,bmR)*100).toFixed(0)}%</td></tr>
+    <tr><td>CAC</td><td>$${F(base.cac)}</td><td>$${F(bmC)}</td><td class="${base.cac<=bmC?'pos':'neg'}">${base.cac<=bmC?'▲ Better':'▼ Higher'}</td></tr>
+    <tr><td>LTV:CAC</td><td>${ltvCac.toFixed(1)}x</td><td>${bmL}x</td><td class="${ltvCac>=bmL?'pos':'neg'}">${ltvCac>=bmL?'▲':'▼'}</td></tr>
+    </tbody></table><div style="font-family:var(--m);font-size:8px;color:var(--ink3);margin-top:3px;">${$('bmSrc').value}</div>`;
+
+  // ===== CHARTS =====
+  drawCF(base.ms,base.pb,dur);
+  drawRisk(best,base,worst,pB,pBa,pW);
+  drawDim(spend,dur,prof,fn.revenue,ramp,attrib,decay,curve,incr,co.marginRate,dim,wcDays,wcRate,wacc,fn.aov);
+
+  // ===== STRESS TEST =====
+  const sf=[.5,.75,1,1.25,1.5],rf=[.5,.75,1,1.25,1.5];
+  let h1='<thead><tr><th style="text-align:left">Spend\\Rev</th>';rf.forEach(r=>h1+=`<th>${(r*100).toFixed(0)}%</th>`);h1+='</tr></thead><tbody>';
+  sf.forEach(s=>{h1+=`<tr><td>${(s*100).toFixed(0)}%</td>`;rf.forEach(r=>{const t=run(spend*s,dur,prof,fn.revenue*r,ramp,attrib,decay,curve,incr,co.marginRate,dim,wcDays,wcRate,0,wacc,fn.aov);h1+=`<td class="${t.romi>0?'cg':'cr'}${s===1&&r===1?' chl':''}">${t.romi.toFixed(2)}x</td>`;});h1+='</tr>';});$('s1').innerHTML=h1+'</tbody>';
+
+  const mf=[-10,-5,0,5,10],rmf=[.5,1,1.5,2,3];
+  let h2='<thead><tr><th style="text-align:left">Margin\\Ramp</th>';rmf.forEach(r=>h2+=`<th>${r}x</th>`);h2+='</tr></thead><tbody>';
+  mf.forEach(m=>{h2+=`<tr><td>${m>=0?'+':''}${m}</td>`;rmf.forEach(r=>{const t=run(spend,dur,prof,fn.revenue,Math.max(1,Math.round(ramp*r)),attrib,decay,curve,incr,Math.max(0,co.marginRate+m/100),dim,wcDays,wcRate,0,wacc,fn.aov);h2+=`<td class="${t.aNPV>0?'cg':'cr'}${m===0&&r===1?' chl':''}">${'$'+F(t.aNPV)}</td>`;});h2+='</tr>';});$('s2').innerHTML=h2+'</tbody>';
+
+  // Risks
+  const rk=[];
+  if(worst.romi<0)rk.push('⚠ Worst case produces negative ROMI — total loss scenario.');
+  if(beRev>fn.revenue*.9)rk.push('⚠ Breakeven within 10% of funnel estimate — thin safety margin.');
+  if(incr<50)rk.push('⚠ Incrementality below 50% — majority of revenue may be organic.');
+  if(wPay>dur)rk.push('⚠ Payback extends beyond campaign window.');
+  if(ltvCac<1)rk.push('⚠ LTV:CAC below 1x — destroying value per acquired customer.');
+  else if(ltvCac<3)rk.push('⚠ LTV:CAC below 3x — may not cover overhead and risk.');
+  if(base.cac>(+$('bmCAC').value||45)*1.5)rk.push('⚠ CAC 50%+ above category benchmark.');
+  if(fn.aband>.8)rk.push('⚠ Cart abandonment at '+(fn.aband*100).toFixed(0)+'% — checkout optimisation could materially improve returns.');
+  if(co.marginRate<.15)rk.push('⚠ Contribution margin below 15% — thin unit economics.');
+  if(dim>.3)rk.push('⚠ Severe diminishing returns factor.');
+  if(rk.length===0)rk.push('✓ No major risk flags at current assumptions.');
+  $('riskF').innerHTML=rk.join('<br>');
+}
+
+// ===== CHARTS =====
+function drawCF(ms,pb,dur){const c=$('cfC');if(!c)return;const x=c.getContext('2d');const d=window.devicePixelRatio||1;const r=c.getBoundingClientRect();c.width=r.width*d;c.height=200*d;x.scale(d,d);const W=r.width,H=200;x.clearRect(0,0,W,H);const p={t:16,r:14,b:24,l:52},cw=W-p.l-p.r,ch=H-p.t-p.b;const vs=ms.map(m=>m.cum),ns=ms.map(m=>m.net),al=[...vs,...ns];const yN=Math.min(0,...al)*1.15,yX=Math.max(0,...al)*1.15||1;const xS=i=>p.l+(i/(ms.length-1||1))*cw,yS=v=>p.t+ch-((v-yN)/(yX-yN))*ch;x.strokeStyle='#ddd';x.lineWidth=1;x.setLineDash([4,4]);x.beginPath();x.moveTo(p.l,yS(0));x.lineTo(W-p.r,yS(0));x.stroke();x.setLineDash([]);if(dur<ms.length){const cx=xS(dur-1);x.strokeStyle='#ccc';x.lineWidth=1;x.setLineDash([2,3]);x.beginPath();x.moveTo(cx,p.t);x.lineTo(cx,H-p.b);x.stroke();x.setLineDash([]);}const bw=Math.max(2,cw/ms.length*.45);ms.forEach((m,i)=>{x.fillStyle=m.net>=0?'#b5d5c5':'#f0c0c0';const y0=yS(0),y1=yS(m.net);x.fillRect(xS(i)-bw/2,Math.min(y0,y1),bw,Math.abs(y1-y0));});x.strokeStyle='#141414';x.lineWidth=2.5;x.beginPath();ms.forEach((m,i)=>{i===0?x.moveTo(xS(i),yS(m.cum)):x.lineTo(xS(i),yS(m.cum));});x.stroke();if(pb&&pb<=ms.length){const px=xS(pb-1);x.strokeStyle='var(--grn)';x.lineWidth=1.5;x.setLineDash([3,3]);x.beginPath();x.moveTo(px,p.t);x.lineTo(px,H-p.b);x.stroke();x.setLineDash([]);x.fillStyle='var(--grn)';x.font='600 8px JetBrains Mono';x.textAlign='left';x.fillText('PAYBACK',px+3,p.t+8);}ms.forEach((m,i)=>{x.beginPath();x.arc(xS(i),yS(m.cum),2,0,Math.PI*2);x.fillStyle=m.cum>=0?'var(--grn)':'var(--red)';x.fill();});x.fillStyle='#999';x.font='8px JetBrains Mono';x.textAlign='center';const st=Math.max(1,Math.floor(ms.length/10));for(let i=0;i<ms.length;i+=st)x.fillText('M'+(i+1),xS(i),H-p.b+12);x.textAlign='right';for(let i=0;i<=4;i++){const v=yN+(yX-yN)*(i/4);x.fillText('$'+F(v),p.l-4,yS(v)+3);}}
+
+function drawRisk(best,base,worst,pB,pBa,pW){const c=$('rC');if(!c)return;const x=c.getContext('2d');const d=window.devicePixelRatio||1;const r=c.getBoundingClientRect();c.width=r.width*d;c.height=160*d;x.scale(d,d);const W=r.width,H=160;x.clearRect(0,0,W,H);const p={t:20,r:14,b:22,l:52},cw=W-p.l-p.r,ch=H-p.t-p.b;const mx=Math.max(best.ms.length,base.ms.length,worst.ms.length);const al=[...best.ms.map(m=>m.cum),...base.ms.map(m=>m.cum),...worst.ms.map(m=>m.cum)];const yN=Math.min(0,...al)*1.15,yX=Math.max(0,...al)*1.15||1;const xS=i=>p.l+(i/(mx-1||1))*cw,yS=v=>p.t+ch-((v-yN)/(yX-yN))*ch;x.beginPath();best.ms.forEach((m,i)=>{i===0?x.moveTo(xS(i),yS(m.cum)):x.lineTo(xS(i),yS(m.cum));});for(let i=worst.ms.length-1;i>=0;i--)x.lineTo(xS(i),yS(worst.ms[i].cum));x.closePath();x.fillStyle='rgba(26,74,122,.06)';x.fill();x.strokeStyle='#ddd';x.lineWidth=1;x.setLineDash([4,4]);x.beginPath();x.moveTo(p.l,yS(0));x.lineTo(W-p.r,yS(0));x.stroke();x.setLineDash([]);const ln=(a,col,ds)=>{x.strokeStyle=col;x.lineWidth=ds?1.5:2.5;x.setLineDash(ds?[5,4]:[]);x.beginPath();a.forEach((m,i)=>{i===0?x.moveTo(xS(i),yS(m.cum)):x.lineTo(xS(i),yS(m.cum));});x.stroke();x.setLineDash([]);};ln(best.ms,'var(--grn)',true);ln(base.ms,'#141414',false);ln(worst.ms,'var(--red)',true);x.font='500 8px JetBrains Mono';x.textAlign='left';[[16,'var(--grn)','Best'],[76,'#141414','Base'],[130,'var(--red)','Worst']].forEach(([o,c2,l])=>{x.fillStyle=c2;x.fillRect(p.l+o,p.t-13,12,3);x.fillText(l,p.l+o+16,p.t-9);});}
+
+function drawDim(spend,dur,prof,peak,ramp,attrib,decay,curve,incr,mr,dim,wcd,wcr,wacc,aov){const c=$('dC');if(!c)return;const x=c.getContext('2d');const d=window.devicePixelRatio||1;const r=c.getBoundingClientRect();c.width=r.width*d;c.height=170*d;x.scale(d,d);const W=r.width,H=170;x.clearRect(0,0,W,H);const p={t:18,r:14,b:28,l:52},cw=W-p.l-p.r,ch=H-p.t-p.b;const pts=[];for(let sf=.25;sf<=2.5;sf+=.1){const m=run(spend*sf,dur,prof,peak,ramp,attrib,decay,curve,incr,mr,dim,wcd,wcr,0,wacc,aov);pts.push({s:spend*sf,r:m.romi});}const xN=pts[0].s,xX=pts[pts.length-1].s,yV=pts.map(p2=>p2.r),yN=Math.min(0,...yV)*1.1,yX=Math.max(1,...yV)*1.1;const xS=v=>p.l+((v-xN)/(xX-xN))*cw,yS=v=>p.t+ch-((v-yN)/(yX-yN))*ch;x.strokeStyle='#ddd';x.lineWidth=1;x.setLineDash([4,4]);x.beginPath();x.moveTo(p.l,yS(0));x.lineTo(W-p.r,yS(0));x.stroke();x.setLineDash([]);x.strokeStyle='var(--blu)';x.lineWidth=2.5;x.beginPath();pts.forEach((pt,i)=>{i===0?x.moveTo(xS(pt.s),yS(pt.r)):x.lineTo(xS(pt.s),yS(pt.r));});x.stroke();const cur=pts.find(pt=>Math.abs(pt.s-spend)<spend*.06);if(cur){x.beginPath();x.arc(xS(cur.s),yS(cur.r),5,0,Math.PI*2);x.fillStyle='var(--blu)';x.fill();x.fillStyle='#fff';x.beginPath();x.arc(xS(cur.s),yS(cur.r),2.5,0,Math.PI*2);x.fill();x.fillStyle='var(--blu)';x.font='600 8px JetBrains Mono';x.textAlign='center';x.fillText('CURRENT',xS(cur.s),yS(cur.r)-10);}x.fillStyle='#999';x.font='7px JetBrains Mono';x.textAlign='center';for(let i=0;i<=5;i++){const v=xN+(xX-xN)*(i/5);x.fillText('$'+F(v),xS(v),H-p.b+12);}x.textAlign='right';for(let i=0;i<=4;i++){const v=yN+(yX-yN)*(i/4);x.fillText(v.toFixed(1)+'x',p.l-4,yS(v)+3);}x.textAlign='center';x.fillText('SPEND →',p.l+cw/2,H-3);}
+
+// ===== COMPARE =====
+function saveSnap(){R();snaps.push({name:G.name,spend:G.spend,dur:G.dur,peakRev:G.fn.revenue,wNPV:G.wNPV,wIRR:G.wIRR,wROMI:G.wROMI,wPay:G.wPay,ltvCac:G.ltvCac,cac:G.wCAC,beRev:G.beRev,ov:G.ov,pROAS:G.pROAS,rpv:G.rpv,worstNPV:G.worst.aNPV,worstROMI:G.worst.romi,contribOrder:G.co.contrib,ts:new Date().toLocaleString()});rSnaps();}
+function clearSnaps(){snaps=[];rSnaps();}
+function remSnap(i){snaps.splice(i,1);rSnaps();}
+function rSnaps(){
+  if(!snaps.length){$('snEmpty').style.display='block';$('snGrid').style.display='none';$('compT').style.display='none';$('compRec').style.display='none';return;}
+  $('snEmpty').style.display='none';$('snGrid').style.display='grid';
+  $('snGrid').style.gridTemplateColumns=`repeat(${Math.min(snaps.length,4)},1fr)`;$('snGrid').style.gap='12px';
+  const cols=['#3b82f6','#8b5cf6','#f59e0b','#10b981'];
+  $('snGrid').innerHTML=snaps.map((s,i)=>{
+    const c=cols[i%cols.length];const dc=s.ov>=65?'g':s.ov>=40?'a':'r';
+    return`<div class="snap-card"><div class="snap-hdr" style="background:${c};color:#fff;"><span>${s.name}</span><button class="btn-d" style="color:#fff;border-color:rgba(255,255,255,.3);" onclick="remSnap(${i})">×</button></div>
+    <div class="snap-body"><div style="font-family:var(--m);font-size:8px;color:var(--ink3);margin-bottom:6px;">${s.ts}</div>
+    <div class="snap-row hd"><span>Metric</span><span>Value</span></div>
+    ${[['Budget','$'+F(s.spend)],['NPV','$'+F(s.wNPV)],['ROMI',s.wROMI.toFixed(2)+'x'],['pROAS',s.pROAS.toFixed(2)+'x'],['Payback',s.wPay<99?Math.round(s.wPay)+'mo':'—'],['LTV:CAC',s.ltvCac.toFixed(1)+'x'],['CAC','$'+F(s.cac)],['Score',s.ov.toFixed(0)+'/100']].map(r=>`<div class="snap-row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}
+    <div style="margin-top:6px;"><span class="tag ${dc}">${dc==='g'?'Proceed':dc==='a'?'Conditional':'No go'}</span></div></div></div>`;
+  }).join('');
+
+  if(snaps.length>=2){
+    $('compT').style.display='block';
+    const mets=[{l:'Investment',k:'spend',f:v=>'$'+F(v),b:'low'},{l:'NPV',k:'wNPV',f:v=>'$'+F(v),b:'high'},{l:'ROMI',k:'wROMI',f:v=>v.toFixed(2)+'x',b:'high'},{l:'pROAS',k:'pROAS',f:v=>v.toFixed(2)+'x',b:'high'},{l:'Payback',k:'wPay',f:v=>v<99?Math.round(v)+'mo':'—',b:'low'},{l:'LTV:CAC',k:'ltvCac',f:v=>v.toFixed(1)+'x',b:'high'},{l:'CAC',k:'cac',f:v=>'$'+F(v),b:'low'},{l:'Contrib/Order',k:'contribOrder',f:v=>'$'+F2(v),b:'high'},{l:'Score',k:'ov',f:v=>v.toFixed(0)+'/100',b:'high'},{l:'Worst NPV',k:'worstNPV',f:v=>'$'+F(v),b:'high'}];
+    let h=`<table class="T"><thead><tr><th style="text-align:left">Metric</th>`;snaps.forEach((s,i)=>h+=`<th style="color:${cols[i%cols.length]}">${s.name}</th>`);h+='<th>Winner</th></tr></thead><tbody>';
+    let wins={};snaps.forEach((_,i)=>wins[i]=0);
+    mets.forEach(m=>{const vals=snaps.map(s=>s[m.k]);let bi=0;if(m.b==='high')vals.forEach((v,i)=>{if(v>vals[bi])bi=i;});else vals.forEach((v,i)=>{if(v<vals[bi])bi=i;});wins[bi]++;
+      h+=`<tr><td>${m.l}</td>`;snaps.forEach((s,i)=>h+=`<td class="${i===bi?'c-win':''}">${m.f(s[m.k])}</td>`);h+=`<td style="color:${cols[bi%cols.length]};font-weight:600;">${snaps[bi].name}</td></tr>`;});
+    $('compB').innerHTML=h+'</tbody></table>';
+    let mw=0,wi=0;Object.entries(wins).forEach(([k,v])=>{if(v>mw){mw=v;wi=+k;}});
+    $('compRec').style.display='block';$('compRec').innerHTML=`<div class="dec go" style="margin-top:12px;"><strong>WINNER:</strong> <span style="color:${cols[wi%cols.length]}">${snaps[wi].name}</span> — wins ${mw}/${mets.length} metrics, score ${snaps[wi].ov.toFixed(0)}/100.</div>`;
+  } else{$('compT').style.display='none';$('compRec').style.display='none';}
+}
+
+// ===== EXEC SUMMARY =====
+function buildEx(){
+  R();const g=G;const dc=g.ov>=65?'PROCEED':g.ov>=40?'PROCEED WITH CONDITIONS':'DO NOT PROCEED';
+  const dcC=g.ov>=65?'var(--grn)':g.ov>=40?'var(--amb)':'var(--red)';
+  $('exC').innerHTML=`
+    <div class="ex-hdr"><div>
+      <div style="font-family:var(--m);font-size:8px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink3);">Marketing Spend Justification</div>
+      <h1 style="font-size:20px;font-weight:700;margin-top:3px;">${g.name}</h1>
+      <p style="font-family:var(--m);font-size:9px;color:var(--ink3);margin-top:4px;max-width:400px;line-height:1.5;">${$('inObj').value}</p>
+    </div>
+    <div style="text-align:right;"><div style="font-family:var(--m);font-size:24px;font-weight:700;color:${dcC};">${dc}</div><div style="font-family:var(--m);font-size:10px;color:var(--ink3);">Score: ${g.ov.toFixed(0)}/100</div></div></div>
+
+    <div class="ex-kpis">
+      <div class="ex-kpi"><div class="el">Investment</div><div class="ev">$${F(g.spend)}</div><div style="font-family:var(--m);font-size:8px;color:var(--ink3);">${g.dur} months</div></div>
+      <div class="ex-kpi" style="border-color:${g.wNPV>=0?'var(--grn)':'var(--red)'}"><div class="el">Weighted NPV</div><div class="ev" style="color:${g.wNPV>=0?'var(--grn)':'var(--red)'}">$${F(g.wNPV)}</div></div>
+      <div class="ex-kpi"><div class="el">ROMI / pROAS</div><div class="ev">${g.wROMI.toFixed(2)}x / ${g.pROAS.toFixed(2)}x</div></div>
+      <div class="ex-kpi"><div class="el">LTV:CAC</div><div class="ev">${g.ltvCac.toFixed(1)}x</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="ex-s"><h3>Investment Case</h3>
+        <p style="font-size:11px;line-height:1.7;color:var(--ink2);">
+          $${F(g.spend)} over ${g.dur} months. Funnel model projects $${F(g.fn.revenue)}/mo peak revenue from ${F(g.fn.customers)} customers at $${F2(g.fn.aov)} AOV.
+          Contribution margin of $${F2(g.co.contrib)}/order (${(g.co.marginRate*100).toFixed(1)}%).
+          Probability-weighted NPV of $${F(g.wNPV)}, ROMI ${g.wROMI.toFixed(2)}x, pROAS ${g.pROAS.toFixed(2)}x.
+          ${g.wIRR>0?`IRR ${FP(g.wIRR)} ${g.wIRR>=g.hurdle/100?'clears':'misses'} the ${g.hurdle}% hurdle.`:''}
+          LTV:CAC ${g.ltvCac.toFixed(1)}x. Breakeven at $${F(g.beRev)}/mo — ${g.beRev<=g.fn.revenue?'below estimate ✓':'above estimate ✗'}.
+        </p>
+      </div>
+      <div class="ex-s"><h3>Scenarios</h3>
+        <table class="T"><thead><tr><th style="text-align:left"></th><th>Best (${(g.pB*100).toFixed(0)}%)</th><th>Base (${(g.pBa*100).toFixed(0)}%)</th><th>Worst (${(g.pW*100).toFixed(0)}%)</th></tr></thead><tbody>
+          <tr><td>NPV</td><td class="pos">$${F(g.best.aNPV)}</td><td>$${F(g.base.aNPV)}</td><td class="${g.worst.aNPV<0?'neg':''}">$${F(g.worst.aNPV)}</td></tr>
+          <tr><td>ROMI</td><td>${g.best.romi.toFixed(2)}x</td><td>${g.base.romi.toFixed(2)}x</td><td>${g.worst.romi.toFixed(2)}x</td></tr>
+          <tr><td>Payback</td><td>${g.best.pb||'—'}mo</td><td>${g.base.pb||'—'}mo</td><td>${g.worst.pb||'—'}mo</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="ex-s"><h3>Unit Economics</h3><table class="T">
+        <tr><td>AOV</td><td>$${F2(g.fn.aov)}</td></tr>
+        <tr><td>Contribution / Order</td><td>$${F2(g.co.contrib)}</td></tr>
+        <tr><td>CAC</td><td>$${F(g.wCAC)}</td></tr>
+        <tr><td>LTV:CAC</td><td>${g.ltvCac.toFixed(1)}x</td></tr>
+        <tr><td>Rev / Visitor</td><td>$${F2(g.rpv)}</td></tr>
+        <tr><td>pROAS</td><td>${g.pROAS.toFixed(2)}x</td></tr>
+      </table></div>
+      <div class="ex-s"><h3>Key Assumptions</h3>
+        <p style="font-size:10px;line-height:1.6;color:var(--ink3);font-family:var(--m);">${$('inObj').value?'Objective: '+$('inObj').value+'<br><br>':''}${(+$('inIncr').value||70)}% incrementality. ${(+$('fAband').value||70)}% cart abandonment. ${(+$('cRet').value||8)}% returns. CLV over ${+$('inCLVy').value||3} years at ${+$('inRetN').value||35}% new / ${+$('inRetE').value||55}% returning retention.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;padding-top:10px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;font-family:var(--m);font-size:8px;color:var(--ink3);">
+      <span>${new Date().toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'})}</span>
+      <span>Marketing Spend Justification Model v5</span>
+    </div>`;
+}
+
+rCh();R();
+window.addEventListener('resize',R);
+</script>
+</body>
+</html>
